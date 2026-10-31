@@ -1,0 +1,9 @@
+package-lock.json
+**/build/
+**/dist/
+**/.svelte-kit/
+server/pocketbase/pb_data/
+server/pocketbase/pb_public/
+pipeline/
+content/
+PLAN.md

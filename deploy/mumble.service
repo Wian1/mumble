@@ -1,0 +1,23 @@
+[Unit]
+Description=Mumble (PocketBase + PWA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mumble
+Group=mumble
+WorkingDirectory=/opt/mumble
+# Replace the domain. PocketBase obtains and renews the TLS certificate itself.
+ExecStart=/opt/mumble/pocketbase serve mumble.example.com --dir=/opt/mumble/pb_data --publicDir=/opt/mumble/pb_public --migrationsDir=/opt/mumble/pb_migrations --hooksDir=/opt/mumble/pb_hooks
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=4096
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mumble/pb_data
+
+[Install]
+WantedBy=multi-user.target

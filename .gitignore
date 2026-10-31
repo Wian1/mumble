@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+.svelte-kit/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# PocketBase runtime data and downloaded binary
+server/pocketbase/pb_data/
+server/pocketbase/pb_public/
+server/pocketbase/pocketbase
+server/pocketbase/pocketbase.exe
+server/pocketbase/*.zip
