@@ -12,7 +12,7 @@
   "scripts": {
     "build": "npm run build -w @mumble/core && npm run build -w @mumble/web",
     "test": "npm run test -w @mumble/core",
-    "check": "npm run check -w @mumble/core && npm run check -w @mumble/web",
+    "check": "npm run check -w @mumble/core && npm run build -w @mumble/core && npm run check -w @mumble/web",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write ."
   },
