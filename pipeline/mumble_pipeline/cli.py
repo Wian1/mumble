@@ -1,34 +1,93 @@
-"""`pipeline <command> --lang <code>` entry point (PLAN.md Section 11)."""
+"""`pipeline <command> --lang <code>` entry point (PLAN.md Section 11).
+
+Commands:
+  ingest          ingest + normalise + validate; write ids back, stage items, write the report
+  validate        dry run of the same checks: writes only the report, exits 1 on any rejection
+  import-tatoeba  turn a Tatoeba sentence-pairs TSV into a source CSV (cloze_target left empty)
+  enrich, approve, publish   Phase 4
+"""
 
 from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
-# Stage name -> phase that implements it. Stages are wired in as they land.
-STAGES: dict[str, str] = {
-    "ingest": "Phase 1",
-    "normalise": "Phase 1",
-    "validate": "Phase 1",
+from . import ingest, tatoeba
+from .deck import DeckConfigError
+from .sources import SourceError
+
+# Stages that exist in the plan but are not implemented yet, and the phase that delivers them.
+PENDING: dict[str, str] = {
     "enrich": "Phase 4",
     "approve": "Phase 4",
     "publish": "Phase 4",
 }
+COMMANDS = ("ingest", "validate", "import-tatoeba", *PENDING)
+
+REPO_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="pipeline", description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="pipeline", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="command", required=True)
-    for stage in STAGES:
-        p = sub.add_parser(stage)
+    for command in COMMANDS:
+        p = sub.add_parser(command)
         p.add_argument("--lang", required=True, help="BCP-47 language code, e.g. fr")
+        p.add_argument(
+            "--content-dir",
+            type=Path,
+            default=REPO_CONTENT_DIR,
+            help="content root holding <lang>/deck.toml (default: the repo's content/)",
+        )
+        if command in ("ingest", "validate"):
+            p.add_argument(
+                "--no-detect",
+                action="store_true",
+                help="skip language detection (no language warnings)",
+            )
+        if command == "import-tatoeba":
+            p.add_argument("--pairs", type=Path, required=True, help="Tatoeba pairs TSV")
+            p.add_argument("--out", type=Path, help="default: <lang>/sources/tatoeba.csv")
+            p.add_argument("--limit", type=int, help="maximum rows to write")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    print(f"pipeline {args.command}: not implemented yet ({STAGES[args.command]})", file=sys.stderr)
-    return 2
+    if args.command in PENDING:
+        print(
+            f"pipeline {args.command}: not implemented yet ({PENDING[args.command]})",
+            file=sys.stderr,
+        )
+        return 2
+    try:
+        if args.command == "import-tatoeba":
+            return _import_tatoeba(args)
+        return _ingest(args, write=args.command == "ingest")
+    except (DeckConfigError, SourceError, tatoeba.TatoebaError) as e:
+        print(f"pipeline {args.command}: {e}", file=sys.stderr)
+        return 2
+
+
+def _ingest(args: argparse.Namespace, *, write: bool) -> int:
+    r = ingest.run(args.lang, args.content_dir, write=write, use_detector=not args.no_detect)
+    print(f"{r.rows} rows: {r.accepted} accepted, {r.rejected} rejected, {r.warned} with warnings")
+    if write:
+        print(f"{r.new_ids} new item_id(s) written back to sources")
+        print(f"{r.kept_previous} rejected row(s) kept their previous version, {r.retired} retired")
+        print(f"staged: {r.items_path}")
+    print(f"report: {r.report_path}")
+    return 1 if (not write and r.rejected) else 0
+
+
+def _import_tatoeba(args: argparse.Namespace) -> int:
+    out = args.out or args.content_dir / args.lang / "sources" / "tatoeba.csv"
+    n = tatoeba.write_source_csv(tatoeba.read_pairs(args.pairs), out, limit=args.limit)
+    print(f"wrote {n} rows to {out}; fill in cloze_target before ingest")
+    return 0
 
 
 if __name__ == "__main__":

@@ -51,11 +51,13 @@ in the stack rules it out. Where the newest major was excluded, the reason is li
 
 ## Pipeline (`pipeline/`)
 
-| Package               | Pin       | Reason                                           |
-| --------------------- | --------- | ------------------------------------------------ |
-| `pytest`              | 9.2.0     | Latest.                                          |
-| `ruff`                | 0.17.3    | Latest.                                          |
-| spaCy / Stanza, Piper | (Phase 4) | Chosen per language in an ADR when enrich lands. |
+| Package               | Pin                         | Reason                                                                                                                           |
+| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `py3langid`           | 0.4.0                       | Latest (2026-09-02). Language detection for validate warnings (ADR 0004). BSD-3-Clause; supports Python `>=3.10`.                |
+| `numpy`               | not pinned (resolved 2.5.5) | Transitive via `py3langid` (`numpy>=2.0.0`). 2.5.5 supports Python `>=3.12`. Pin it if a numpy release ever breaks the detector. |
+| `pytest`              | 9.2.0                       | Latest.                                                                                                                          |
+| `ruff`                | 0.17.3                      | Latest.                                                                                                                          |
+| spaCy / Stanza, Piper | (Phase 4)                   | Chosen per language in an ADR when enrich lands.                                                                                 |
 
 ## Backend
 
@@ -68,7 +70,7 @@ in the stack rules it out. Where the newest major was excluded, the reason is li
 - **npm 11.4.2 on Windows skipped `@rolldown/binding-win32-x64-msvc`** (Vite 8's native bundler)
   even though it is in the lockfile. Symptom: `vitest`/`vite build` fail with "Cannot find native
   binding". Workaround used locally: `npm pack @rolldown/binding-win32-x64-msvc@<version>` and
-  extract it into `node_modules/@rolldown/binding-win32-x64-msvc`. CI on Linux should be checked
-  on its first run.
+  extract it into `node_modules/@rolldown/binding-win32-x64-msvc`. Linux is not affected: the
+  first CI run (2026-12-08) installed the binding and built cleanly.
 - `npm audit` reports moderate/low advisories in **dev-only** transitive dependencies (cookie, glob,
   minimatch, deepmerge via build tooling). `npm audit --omit=dev` is clean. Revisit on upgrades.

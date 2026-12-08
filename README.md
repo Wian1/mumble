@@ -31,4 +31,17 @@ python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # bin/ on macOS/
 .venv/Scripts/pytest
 ```
 
+## Content pipeline
+
+Sources live in `content/<lang>/sources/*.csv|*.tsv` with the columns `item_id` (optional),
+`sentence`, `translation`, `cloze_target`, `tags` (`;`-separated), `source`, `license`, and
+optionally `cloze_start`/`cloze_end`. Deck settings are in `content/<lang>/deck.toml`. Rules:
+[ADR 0004](docs/decisions/0004-phase-1-pipeline-rules.md).
+
+```bash
+pipeline validate --lang fr        # dry run: writes content/fr/build/validation_report.csv
+pipeline ingest --lang fr          # also writes item_ids back to sources, stages items.jsonl
+pipeline import-tatoeba --lang fr --pairs fra-eng.tsv   # then fill in cloze_target by hand
+```
+
 Deploying: see [deploy/README.md](deploy/README.md).

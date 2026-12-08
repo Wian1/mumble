@@ -1,0 +1,13 @@
+# Deck configuration for the French deck (ADR 0001). Read by `pipeline ingest --lang fr`.
+deck_id = "fr-core"
+name = "French core"
+language = "fr"
+base_language = "en"
+
+[validate]
+# Sentence length bounds in words (ADR 0004). A word is a run of letters/digits, joined by
+# apostrophes or hyphens, so "l'homme" and "est-ce" count once and "?" does not count.
+min_words = 3
+max_words = 25
+# Languages the detector chooses between; fr and en are always included.
+detect_candidates = ["fr", "en", "es", "it", "pt", "de", "nl"]
