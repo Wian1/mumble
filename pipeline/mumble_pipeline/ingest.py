@@ -132,7 +132,8 @@ def run(
 def _write_report(path: Path, checked: list[CheckedRow], root: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="
+")
         writer.writerow(REPORT_COLUMNS)
         for c in checked:
             for issue in c.issues:
