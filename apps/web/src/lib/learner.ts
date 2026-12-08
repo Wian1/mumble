@@ -20,11 +20,24 @@ import {
 } from '@mumble/core';
 import type { MumbleDB } from './db';
 
+export interface Credit {
+  what: string;
+  source: string;
+  license: string;
+  url: string;
+}
+
+/** A published deck as the app ships it (apps/web/scripts/build-deck.mjs, ADR 0008). */
 export interface DeckFile {
   deck_id: string;
   name: string;
   language: string;
+  /** Increments on every publish that changes content; 0 for an unpublished (staged) deck. */
+  deck_version: number;
   content_hash: string;
+  credits: Credit[];
+  /** URL prefix of the deck's audio clips; absent when the deck has none. */
+  audio_base?: string;
   items: Item[];
 }
 
@@ -139,7 +152,7 @@ export class Learner {
       grade_source: answer.gradeSource,
       response_ms: Math.max(0, Math.round(answer.responseMs)),
       answer_text: answer.answerText,
-      deck_version: 0, // set by publish once decks are versioned (Phase 4)
+      deck_version: this.deck?.deck_version ?? 0,
       device_id: this.deviceId,
       reviewed_at: now.toISOString(),
     };

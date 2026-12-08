@@ -26,5 +26,9 @@ server/pocketbase/pocketbase
 server/pocketbase/pocketbase.exe
 server/pocketbase/*.zip
 
-# Generated from content/*/build by apps/web/scripts/build-deck.mjs
+# Generated from content/*/publish by apps/web/scripts/build-deck.mjs
 apps/web/static/decks/
+apps/web/static/audio/
+
+# Pipeline downloads (Lexique, Piper voices): fetched by hand, see pipeline/README.md
+pipeline/cache/

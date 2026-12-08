@@ -23,6 +23,15 @@ export default ts.config(
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   {
+    // PocketBase migrations and hooks run in PocketBase's embedded JS VM, which provides these
+    // globals; the triple-slash reference to pb_data/types.d.ts is PocketBase's own convention.
+    files: ['server/pocketbase/pb_migrations/**/*.js', 'server/pocketbase/pb_hooks/**/*.js'],
+    languageOptions: {
+      globals: { migrate: 'readonly', Collection: 'readonly', $app: 'readonly' },
+    },
+    rules: { '@typescript-eslint/triple-slash-reference': 'off' },
+  },
+  {
     files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     languageOptions: {
       parserOptions: {

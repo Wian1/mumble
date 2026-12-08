@@ -11,6 +11,15 @@ dependencies = ["py3langid==0.4.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "ruff==0.17.3"]
+# The enrich stage (ADR 0008). Not needed for tests: they use fakes. Install with
+#   pip install -e ".[dev,enrich]"
+# plus the spaCy model wheel (see README: Enrich).
+enrich = [
+    "spacy==3.8.18",
+    "piper-tts==1.8.0",
+    "onnxruntime==1.32.0",
+    "av==19.0.2",
+]
 
 [project.scripts]
 pipeline = "mumble_pipeline.cli:main"

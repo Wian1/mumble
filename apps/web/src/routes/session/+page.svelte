@@ -9,6 +9,7 @@
   } from '@mumble/core';
   import { onMount } from 'svelte';
   import { availableExercises, getLearner } from '$lib/app';
+  import { clipUrl, prefetch } from '$lib/audio';
   import * as clock from '$lib/clock';
   import Exercise from '$lib/components/Exercise.svelte';
   import type { Answer, Learner } from '$lib/learner';
@@ -30,10 +31,18 @@
     try {
       learner = await getLearner();
       if (!learner.deck) throw new Error('no deck installed');
-      available = await availableExercises(learner.deck.language);
+      available = await availableExercises(learner.deck);
       const now = clock.now();
       queue = learner.session(now, clock.dayStartOf(now), available);
       planned = queue.length;
+      // Warm the audio cache for this session's cards (they stay playable if we go offline).
+      const base = learner.deck.audio_base;
+      const items = learner.itemById;
+      prefetch(
+        queue
+          .map((c) => clipUrl(base, items.get(c.item_id)?.audio_ref ?? null))
+          .filter((u): u is string => u !== null),
+      );
       if (queue.length === 0) finished = true;
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -95,7 +104,8 @@
         settings={learner.settings}
         language={learner.deck?.language ?? 'fr'}
         seed={`${card.item_id}:${card.track}:${shown}`}
-        canSpeak={available.has('listen_mc')}
+        audioUrl={clipUrl(learner.deck?.audio_base, item.audio_ref)}
+        audible={available.has('listen_mc')}
         {onDone}
       />
     {/key}

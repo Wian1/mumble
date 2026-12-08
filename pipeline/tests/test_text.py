@@ -6,6 +6,7 @@ from mumble_pipeline.text import (
     content_key,
     find_cloze,
     has_astral,
+    is_whole_word,
     normalise_text,
     word_count,
 )
@@ -90,3 +91,32 @@ def test_content_key_ignores_case_and_quote_style():
 def test_has_astral():
     assert has_astral("Salut \U0001f600")
     assert not has_astral("Ça va ? « Très bien » — œuf, ÿ")
+
+
+@pytest.mark.parametrize(
+    ("sentence", "target", "whole"),
+    [
+        ("cette nuit-là", "nuit", True),
+        ("ceux-là", "ceux", True),
+        ("nous-mêmes", "mêmes", True),
+        ("Est-ce", "Est", True),
+        ("Est-ce", "ce", True),
+        ("a-t-il", "il", True),
+        ("donne-moi", "donne", True),
+        ("l'homme", "homme", True),
+        ("l'homme", "l'", True),
+        ("n'est", "est", True),
+        ("jusqu'ici", "ici", True),
+        ("là-dessus", "dessus", False),
+        ("week-end", "end", False),
+        ("week-end", "week", False),
+        ("aujourd'hui", "hui", False),
+        ("aujourd'hui", "aujourd", False),
+        ("quelqu'un", "un", False),
+        ("centre-ville", "centre", False),
+        ("trente-et-un", "trente", False),
+    ],
+)
+def test_is_whole_word(sentence, target, whole):
+    start = sentence.index(target)
+    assert is_whole_word(sentence, start, start + len(target)) is whole

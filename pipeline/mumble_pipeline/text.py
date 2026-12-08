@@ -75,3 +75,42 @@ def find_cloze(sentence: str, target: str) -> list[int]:
     if re.match(r"\w", target[-1]):
         pattern = pattern + r"(?!\w)"
     return [m.start() for m in re.finditer(pattern, sentence)]
+
+
+# Words that attach to a neighbour with a hyphen without forming a compound: inverted subjects
+# ("est-ce", "a-t-il", "dit-elle"), imperative clitics ("donne-moi", "allez-y"), demonstrative
+# particles ("cette nuit-là", "ceux-ci") and "-même(s)" ("nous-mêmes").
+HYPHEN_CLITICS = frozenset(
+    (
+        "je tu il elle on nous vous ils elles ce t moi toi le la les lui leur y en là ci même mêmes"
+    ).split()
+)
+# Elided forms that end at an apostrophe and stay separate words ("l'homme", "jusqu'ici").
+# "quelqu'un" and "aujourd'hui" are single words: their first part is not in this list.
+ELISIONS = frozenset("c d j l m n s t qu jusqu lorsqu puisqu presqu".split())
+
+_WORD_BEFORE = re.compile(r"(\w+)$")
+_WORD_AFTER = re.compile(r"^(\w+)")
+
+
+def is_whole_word(sentence: str, start: int, end: int) -> bool:
+    """False if ``sentence[start:end]`` is only part of a hyphenated or apostrophe-joined word
+    (French rules): "end" in "week-end", "hui" in "aujourd'hui", "un" in "quelqu'un"."""
+    target = sentence[start:end].casefold()
+    before, after = sentence[:start], sentence[end:]
+    if after.startswith("-"):
+        m = _WORD_AFTER.match(after[1:])
+        if m and m.group(1).casefold() not in HYPHEN_CLITICS:
+            return False
+    if after.startswith("'") and not target.endswith("'"):
+        if _WORD_AFTER.match(after[1:]):
+            return False
+    if before.endswith("-"):
+        m = _WORD_BEFORE.search(before[:-1])
+        if m and target not in HYPHEN_CLITICS and m.group(1).casefold() != "t":
+            return False
+    if before.endswith("'"):
+        m = _WORD_BEFORE.search(before[:-1])
+        if m and m.group(1).casefold() not in ELISIONS:
+            return False
+    return True

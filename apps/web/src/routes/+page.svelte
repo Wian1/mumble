@@ -17,7 +17,7 @@
   async function refresh() {
     if (!learner?.deck) return;
     const now = clock.now();
-    const available = await availableExercises(learner.deck.language);
+    const available = await availableExercises(learner.deck);
     const queue = learner.session(now, clock.dayStartOf(now), available);
     due = queue.filter((c) => c.kind !== 'new').length;
     fresh = queue.filter((c) => c.kind === 'new').length;
@@ -62,7 +62,7 @@
     {:else}
       <p>All done for now. Come back tomorrow.</p>
     {/if}
-    <p class="meta">{reviews} reviews so far</p>
+    <p class="meta">{reviews} reviews so far · <a href={resolve('/credits')}>Credits</a></p>
   {/if}
 
   {#if dev && learner}

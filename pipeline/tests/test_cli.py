@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from conftest import write_source
 
-from mumble_pipeline.cli import COMMANDS, PENDING, REPO_CONTENT_DIR, build_parser, main
+from mumble_pipeline.cli import COMMANDS, REPO_CONTENT_DIR, build_parser, main
 
 REQUIRED_EXTRA = {
     "import-tatoeba": ["--pairs", "p.tsv"],
@@ -25,12 +25,6 @@ def test_every_command_requires_lang():
 def test_default_content_dir_is_the_repo_content_dir():
     assert REPO_CONTENT_DIR == Path(__file__).resolve().parents[2] / "content"
     assert (REPO_CONTENT_DIR / "fr" / "deck.toml").is_file()
-
-
-@pytest.mark.parametrize("command", list(PENDING))
-def test_pending_stages_exit_2(command, capsys):
-    assert main([command, "--lang", "fr"]) == 2
-    assert "not implemented" in capsys.readouterr().err
 
 
 def test_ingest_and_validate(content: Path, capsys):

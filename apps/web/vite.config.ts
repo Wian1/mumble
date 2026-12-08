@@ -35,7 +35,22 @@ export default defineConfig({
         // The French deck is about 0.6 MB; the default 2 MiB limit leaves room for growth.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/',
-        navigateFallbackDenylist: [/^\/api\//, /^\/_\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/_\//, /^\/audio\//],
+        // Sentence clips (ADR 0008): about 10 MB per 1,500 items, too much to precache on the
+        // first visit. Each clip is cached the first time it is fetched (sessions prefetch
+        // their own), then served from the cache, including the range requests <audio> makes.
+        runtimeCaching: [
+          {
+            urlPattern: /\/audio\/[^/]+\/[0-9a-f]+\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'mumble-audio',
+              expiration: { maxEntries: 20000 },
+              cacheableResponse: { statuses: [200] },
+              rangeRequests: true,
+            },
+          },
+        ],
       },
     }),
   ],

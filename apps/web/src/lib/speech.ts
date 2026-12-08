@@ -1,7 +1,8 @@
 /**
- * Interim sentence audio through the browser's speech synthesis (ADR 0007), until the enrich
- * stage adds Piper audio files (Phase 4). Many systems ship offline French voices; where none
- * exists, `listen_mc` (R2) is not offered and the ladder falls back to R1.
+ * Speech synthesis through the browser (ADR 0007). Since Phase 4 the deck's Piper clips are the
+ * main audio (see audio.ts); this is the fallback for items without a clip, or a clip that
+ * cannot play. Where the deck has no clips and the device no voice, `listen_mc` (R2) is not
+ * offered and the ladder falls back to R1.
  */
 let voices: SpeechSynthesisVoice[] = [];
 

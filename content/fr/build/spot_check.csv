@@ -1,0 +1,51 @@
+item_id,band,pos,gapped_sentence,translation,answer,options,verdict
+fr_56ece8928ff1,1,NOUN,Ça a été fait à la ____.,It was handmade.,main,personne; famille; peur; question,ok
+fr_b3d453028c5e,4,VERB,Il n'a pas ____.,It hasn't rained.,plu,déménagé; planté; visité; produit,ok
+fr_aff13110a1f7,1,VERB,Je ne veux pas ____ comme lui.,I don't want to end up like him.,finir,sentir; perdre; jouer; travailler,ok
+fr_38fe0a56556d,2,NOUN,Je suis le ____.,I'm the boss.,patron,honneur; crime; médecin; retard,ok
+fr_8a18714c25c7,1,NOUN,Je vais toujours à ____.,I always walk.,pied,lieu; ordre; pays; retour,ok
+fr_702c5b58a43c,1,VERB,Ne t'en ____ pas !,Don't leave!,va,peut; dis; est; veut,ok
+fr_1af1d481fabc,1,VERB,Ce n'est pas ____.,It's not over.,fini,perdu; commencé; revenu; rendu,ok
+fr_6f0a89779564,1,NOUN,Tu es le ____.,You're the leader.,chef,jeu; boulot; mari; bureau,ok
+fr_fafe7099d882,3,NOUN,Elle n'est pas de ____ avec moi.,She is no match for me.,taille,direction; droite; page; nature,ok
+fr_e5f436013201,1,AUX,Il se peut qu'elle l'____ dit.,She may have said so.,ait,soit; fasse; puisse; est,ok
+fr_f81caece1852,1,VERB,Où devrais-je le ____ ?,Where should I put it?,poser,compter; mentir; monter; fermer,ok
+fr_601eb9d7efe2,1,VERB,Il se peut que je n'____ pas le temps.,I may not have time.,aie,suis; irai; peux; pourrais,ok
+fr_bd1de3d4cda7,1,VERB,"Je ____ bien, mais je ne peux pas.","I'd like to, but I can't.",voudrais,ferais; devrais; serai; serais,ok
+fr_bacb1834bf6a,3,NOUN,Tu as une bonne ____.,You have a good memory.,mémoire,différence; voie; île; bouteille,ok
+fr_8b9e4c3de913,4,NOUN,Ce n'est plus à la ____.,It's gone out of style.,mode,oeuvre; théorie; viande; chaise,ok
+fr_7dd758d2410c,2,ADJ,Ce n'est pas ____.,It's not difficult.,difficile,facile; long; longue; bizarre,ok
+fr_b122ac1c2bf1,1,VERB,Ça fait du bien de ____.,It feels good to win.,gagner,suivre; rencontrer; rappeler; utiliser,ok
+fr_10adedbf5d94,2,NUM,Je te l'ai déjà dit ____ fois.,I've already told you this ten times.,dix,six; quatre; cinq; sept,ok
+fr_4b1b7fd3918a,1,VERB,Il ne ____ pas.,He can't.,peut,dis; veut; veux; sache,ok
+fr_61c768ffc087,1,VERB,Je ne l'ai pas ____.,I didn't read it.,lu,mariée; occupée; devenue; désolée,ok
+fr_74786dd7afc7,1,VERB,Je n'y ai pas ____.,I didn't think of that.,pensé,venu; cru; passé; trouvé,ok
+fr_baab74c426b1,2,NUM,Il a ____ ans.,He's six years old.,six,quatre; cinq; dix; trois,ok
+fr_64d133b6d0da,2,NOUN,On a plus de ____.,We don't have any more paper.,papier,coin; bois; soin; professeur,ok
+fr_12d06947b472,1,AUX,Je ne ____ pas là.,I won't be here.,serai,ferais; voudrais; devrais; aimerais,ok
+fr_790f4509fc3b,1,VERB,Il m'en ____ une.,I need one of those.,faut,arrive; attend; regarde; aime,ok
+fr_7af4f66f6009,1,AUX,Ce n'est pas comme ça que je veux que les choses ____.,That's not how I want things to be.,soient,ait; avons; ayez; ont,ok
+fr_3f19a94026a8,1,VERB,Je n'ai pas ____.,I haven't started.,commencé,rendu; fini; perdu; rentré,ok
+fr_747d57bfbc6a,3,NOUN,Il a une bonne ____ pour la musique.,He has a good ear for music.,oreille,tante; occasion; glace; église,ok
+fr_2e4850153e7b,1,VERB,Il n'a pas pu ____ son fils à l'école.,He could not send his son to school.,envoyer,manger; entrer; occuper; garder,ok
+fr_3af5d28e84cc,1,PRON,Ne ____ suis pas !,Don't follow me.,me,te; moi; toi; tu,ok
+fr_29fc9b98b539,1,VERB,Que ____ de plus ?,What more is there to say?,dire,vouloir; savoir; faire; faites,ok
+fr_b4b0c4e2902a,1,VERB,Il ne ____ pas.,He isn't speaking.,parle,pensais; pense; prends; viens,ok
+fr_cd148e7e8819,2,VERB,Je ne veux pas me faire ____.,I don't want to be caught.,attraper,chanter; pleurer; réfléchir; courir,ok
+fr_209b79cfd45c,2,NOUN,Ce n'est pas la ____.,That's not the answer.,réponse,clé; loi; lettre; face,ok
+fr_f39bb1e5218c,2,NOUN,Il ne fait pas son ____.,He doesn't look his age.,âge,système; prix; bateau; avion,ok
+fr_2737b177a1c4,3,VERB,"Moi, j'aime pas ____.",I don't like studying.,étudier,fumer; accompagner; réparer; supporter,ok
+fr_a01ca7410819,3,ADV,Peut-être as-tu ____ raison.,Maybe you're right after all.,finalement,immédiatement; certainement; lors; environ,ok
+fr_a09d922f89c0,3,NOUN,Il n'y a rien à faire dans ce ____.,There's nothing to do in this village.,village,devoir; oiseau; présent; respect,ok
+fr_5f27f068f673,1,VERB,Je n'ai pas de ____.,I don't have a badge.,passe,aime; croit; attend; prend,other
+fr_0c693923f378,1,SCONJ,Il n'est pas ____ vous.,He's not like you.,comme,quand; ou; si; mais,ok
+fr_59bbba95ae10,1,VERB,Il n'est pas temps de ____.,It's not time to die.,mourir,connaître; essayer; comprendre; sortir,ok
+fr_b3d9e39eca39,9,NOUN,Il fait la ____.,He's washing dishes.,vaisselle,capitale; vis; vert; mérite,ok
+fr_3e9ba2e19df0,1,DET,Je veux voir ____ maison.,I want to see your house.,ta,sa; ma; cette; une,ok
+fr_0370ca6e314c,1,NOUN,Ce n'est pas encore ton ____.,Now's not your turn.,tour,pays; instant; pied; pieds,ok
+fr_c96b38a61c1d,1,NOUN,Je n'ai pas de ____.,I don't have a plan.,plan,feu; film; droit; mariage,ok
+fr_3103b8a84bee,7,VERB,Il n'y a plus rien à ____.,There's nothing left to translate.,traduire,envie; dispose; promener; nager,ok
+fr_32bdd98f67e8,3,NOUN,Comment était le ____ ?,How was the game?,match,ordinateur; camion; morceau; espoir,ok
+fr_4ef7e2950f15,3,NOUN,Nous sommes à l'____.,We're stalled.,arrêt,regard; étranger; médicament; alcool,ok
+fr_f6a4543c7e80,3,VERB,Je me suis ____.,I surprised myself.,surprise,atteint; construit; né; remarqué,ok
+fr_fc03e389f621,4,NOUN,Un ____ court dans le jardin.,A rabbit is running in the garden.,lapin,lundi; chocolat; plat; sommeil,ok

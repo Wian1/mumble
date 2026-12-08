@@ -11,3 +11,32 @@ min_words = 3
 max_words = 25
 # Languages the detector chooses between; fr and en are always included.
 detect_candidates = ["fr", "en", "es", "it", "pt", "de", "nl"]
+
+[enrich]
+# ADR 0008. Files are read from the pipeline cache (pipeline/cache by default).
+lexicon = "Lexique4.15.txt"      # frequency + lemma table, CC BY-SA 4.0
+tagger_model = "fr_core_news_md"  # spaCy 3.8 pipeline, POS of the cloze word in context
+voice = "fr_FR-siwis-medium"      # Piper voice; .onnx and .onnx.json in cache/voices/
+length_scale = 1.0                # 1.0 = natural speed; the app offers 0.75x playback
+band_size = 500                   # Section 8.1: band 1 = frequency ranks 1 to 500
+distractor_count = 4              # per item; the word bank shows 3
+
+# Shown in the app's credits and copied into the published deck. Every licence below requires
+# attribution; Lexique's also requires that the derived freq_rank/band data stay CC BY-SA 4.0.
+[[credits]]
+what = "Sentences and translations"
+source = "Tatoeba"
+license = "CC BY 2.0 FR"
+url = "https://tatoeba.org"
+
+[[credits]]
+what = "Word frequencies and lemmas (freq_rank, band, lemma)"
+source = "Lexique 4.15, B. New, C. Pallier et al."
+license = "CC BY-SA 4.0"
+url = "http://www.lexique.org"
+
+[[credits]]
+what = "Sentence audio: Piper voice fr_FR-siwis-medium, trained on the SIWIS French Speech Synthesis Database, fine-tuned from Hi-Fi TTS reader 92"
+source = "Piper (Open Home Foundation); SIWIS (University of Edinburgh); Hi-Fi TTS"
+license = "CC BY 4.0"
+url = "https://huggingface.co/rhasspy/piper-voices"

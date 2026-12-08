@@ -70,13 +70,24 @@ noticed: it would change every learner's schedule.
 
 ## Pipeline (`pipeline/`)
 
-| Package               | Pin                         | Reason                                                                                                                           |
-| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `py3langid`           | 0.4.0                       | Latest (2026-09-02). Language detection for validate warnings (ADR 0004). BSD-3-Clause; supports Python `>=3.10`.                |
-| `numpy`               | not pinned (resolved 2.5.5) | Transitive via `py3langid` (`numpy>=2.0.0`). 2.5.5 supports Python `>=3.12`. Pin it if a numpy release ever breaks the detector. |
-| `pytest`              | 9.2.0                       | Latest.                                                                                                                          |
-| `ruff`                | 0.17.3                      | Latest.                                                                                                                          |
-| spaCy / Stanza, Piper | (Phase 4)                   | Chosen per language in an ADR when enrich lands.                                                                                 |
+| Package           | Pin                         | Reason                                                                                                                           |
+| ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `py3langid`       | 0.4.0                       | Latest (2026-09-02). Language detection for validate warnings (ADR 0004). BSD-3-Clause; supports Python `>=3.10`.                |
+| `numpy`           | not pinned (resolved 2.5.5) | Transitive via `py3langid` (`numpy>=2.0.0`). 2.5.5 supports Python `>=3.12`. Pin it if a numpy release ever breaks the detector. |
+| `pytest`          | 9.2.0                       | Latest.                                                                                                                          |
+| `ruff`            | 0.17.3                      | Latest.                                                                                                                          |
+| `spacy`           | 3.8.18                      | Enrich extra (ADR 0008). **Not 3.8.20**: yanked on PyPI ("incomplete due to size limit"), with no Windows wheel.                 |
+| `fr_core_news_md` | 3.8.0                       | spaCy French pipeline, installed from its GitHub release wheel. Model licence LGPL-LR (used, not distributed).                   |
+| `piper-tts`       | 1.8.0                       | Enrich extra. **Not 1.9.0**: five days old on 2026-12-08, and it renames the import to `piper_tts`. GPL-3.0 (tool only).         |
+| `onnxruntime`     | 1.32.0                      | Enrich extra. Piper's inference runtime; latest.                                                                                 |
+| `av`              | 19.0.2                      | Enrich extra. PyAV with bundled FFmpeg (libmp3lame) for MP3 encoding, so no system ffmpeg is needed. BSD-3-Clause.               |
+
+### Enrich data (not packages; fetched into `pipeline/cache/`, gitignored)
+
+| Data        | Version / file                             | SHA-256 (first 16) | Licence      |
+| ----------- | ------------------------------------------ | ------------------ | ------------ |
+| Lexique     | 4.15, `Lexique415.zip` from lexique.org    | `4919964adc4e45ef` | CC BY-SA 4.0 |
+| Piper voice | `fr_FR-siwis-medium.onnx` (+ `.onnx.json`) | `b1d946fd68d03471` | CC BY 4.0    |
 
 ## Backend
 

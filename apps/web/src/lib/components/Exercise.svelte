@@ -15,9 +15,9 @@
     type TypedGrade,
     wordBank,
   } from '@mumble/core';
-  import { onMount } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
+  import { playSentence, stop } from '$lib/audio';
   import type { Answer } from '$lib/learner';
-  import { speak } from '$lib/speech';
   import AccentBar from './AccentBar.svelte';
   import Sentence from './Sentence.svelte';
 
@@ -28,10 +28,13 @@
     settings: Settings;
     language: string;
     seed: string;
-    canSpeak: boolean;
+    /** The item's clip (ADR 0008), or null to use speech synthesis. */
+    audioUrl: string | null;
+    /** True if this device can play the sentence at all (a clip or a voice). */
+    audible: boolean;
     onDone: (answer: Answer) => void;
   }
-  let { card, item, items, settings, language, seed, canSpeak, onDone }: Props = $props();
+  let { card, item, items, settings, language, seed, audioUrl, audible, onDone }: Props = $props();
 
   const pack = $derived(languagePack(language));
   const kind = $derived(card.exercise_type);
@@ -49,13 +52,14 @@
   let input: HTMLInputElement | undefined = $state();
   let continueButton: HTMLButtonElement | undefined = $state();
 
-  const say = (rate = 1) => speak(item.sentence, pack.speechLang, rate);
+  const say = (rate = 1) => void playSentence(audioUrl, item.sentence, pack.speechLang, rate);
 
   onMount(() => {
     started = performance.now();
-    if (kind === 'listen_mc' && canSpeak) say();
+    if (kind === 'listen_mc' && audible) say();
     input?.focus();
   });
+  onDestroy(stop);
 
   function finish(a: Answer) {
     answer = a;
@@ -74,7 +78,7 @@
       answerText: choice.options[index] ?? null,
       gradeSource: 'auto',
     });
-    if (kind !== 'listen_mc' && canSpeak) say();
+    if (kind !== 'listen_mc' && audible) say();
   }
 
   function submitTyped(e: SubmitEvent) {
@@ -88,7 +92,7 @@
       answerText: typed,
       gradeSource: 'auto',
     });
-    if (canSpeak) say();
+    if (audible) say();
   }
 
   function insert(char: string) {
@@ -124,7 +128,7 @@
   {#if kind === 'mc_meaning'}
     <p class="instruction">What does this mean?</p>
     <Sentence {item} mode="highlight" {language} />
-    {#if canSpeak}<button type="button" class="audio" onclick={() => say()}>▶ Listen</button>{/if}
+    {#if audible}<button type="button" class="audio" onclick={() => say()}>▶ Listen</button>{/if}
   {:else if kind === 'listen_mc'}
     <p class="instruction">Listen. What does it mean?</p>
     <div class="audio-row">

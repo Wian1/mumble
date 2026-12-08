@@ -35,10 +35,19 @@ export function getLearner(): Promise<Learner> {
   return learner;
 }
 
-/** Exercises this device can show now. Phase 3: R1, R2 (needs a voice), P1, P2. */
-export async function availableExercises(language: string): Promise<Set<ExerciseType>> {
+/** True if sentences can be played: the deck has clips, or the device has a voice. */
+export async function canPlaySentences(deck: { language: string; audio_base?: string }) {
+  if (deck.audio_base) return true;
   await loadVoices();
+  return canSpeak(languagePack(deck.language).speechLang);
+}
+
+/** Exercises this device can show now: R1, R2 (needs audio), P1, P2. */
+export async function availableExercises(deck: {
+  language: string;
+  audio_base?: string;
+}): Promise<Set<ExerciseType>> {
   const available = new Set<ExerciseType>(['mc_meaning', 'cloze_bank', 'cloze_typed']);
-  if (canSpeak(languagePack(language).speechLang)) available.add('listen_mc');
+  if (await canPlaySentences(deck)) available.add('listen_mc');
   return available;
 }

@@ -47,12 +47,14 @@ function item(n: number): Item {
   };
 }
 
-function deck(size: number, hash = 'h1'): DeckFile {
+function deck(size: number, hash = 'h1', version = 1): DeckFile {
   return {
     deck_id: 'fr-test',
     name: 'Test',
     language: 'fr',
+    deck_version: version,
     content_hash: hash,
+    credits: [],
     items: Array.from({ length: size }, (_, n) => item(n)),
   };
 }
@@ -101,12 +103,23 @@ describe('deck install', () => {
       { rating: 3, responseMs: 3000, answerText: null, gradeSource: 'auto' },
       now,
     );
-    const edited = deck(4, 'h2'); // item 4 removed upstream, item 0 edited
+    const edited = deck(4, 'h2', 2); // item 4 removed upstream, item 0 edited
     edited.items[0] = { ...edited.items[0]!, sentence: 'Le mot0 est là.' };
     await a.installDeck(edited);
     expect(a.items).toHaveLength(5);
     expect(a.itemById.get(item(0).item_id)?.sentence).toBe('Le mot0 est là.');
     expect(await a.reviewCount()).toBe(1);
+
+    // Each review records the deck version it was made against.
+    const later = new Date('2026-03-02T09:05:00Z');
+    const [next] = a.session(later, new Date('2026-03-02T00:00:00Z'), AVAILABLE);
+    await a.record(
+      next!,
+      { rating: 3, responseMs: 3000, answerText: null, gradeSource: 'auto' },
+      later,
+    );
+    const logs = await opened.at(-1)!.review_log.orderBy('reviewed_at').toArray();
+    expect(logs.map((l) => l.deck_version)).toEqual([1, 2]);
   });
 
   it('keeps one device id across reopens', async () => {
