@@ -7,11 +7,16 @@ from conftest import write_source
 
 from mumble_pipeline.cli import COMMANDS, PENDING, REPO_CONTENT_DIR, build_parser, main
 
+REQUIRED_EXTRA = {
+    "import-tatoeba": ["--pairs", "p.tsv"],
+    "bootstrap-tatoeba": ["--tatoeba-dir", "exports"],
+}
+
 
 def test_every_command_requires_lang():
     parser = build_parser()
     for command in COMMANDS:
-        extra = ["--pairs", "p.tsv"] if command == "import-tatoeba" else []
+        extra = REQUIRED_EXTRA.get(command, [])
         with pytest.raises(SystemExit):
             parser.parse_args([command, *extra])
         assert parser.parse_args([command, "--lang", "fr", *extra]).lang == "fr"

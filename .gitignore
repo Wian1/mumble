@@ -1,6 +1,9 @@
 node_modules/
 dist/
 build/
+# Staged decks are content history, not build output: retiring and id reservation depend on
+# content/<lang>/build/items.jsonl surviving a fresh clone (ADR 0004).
+!content/*/build/
 .svelte-kit/
 coverage/
 *.log

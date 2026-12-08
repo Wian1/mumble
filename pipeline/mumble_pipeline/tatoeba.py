@@ -10,7 +10,7 @@ decision for a human, so `ingest` rejects these rows ("cloze_target is empty") u
 from __future__ import annotations
 
 import csv
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -55,6 +55,19 @@ def read_pairs(path: Path) -> Iterator[Pair]:
 
 
 def write_source_csv(pairs: Iterator[Pair], out: Path, limit: int | None = None) -> int:
+    """Write pairs with an empty `cloze_target` for a person to fill in."""
+
+    def rows() -> Iterator[tuple[Pair, str]]:
+        for n, pair in enumerate(pairs):
+            if limit is not None and n >= limit:
+                return
+            yield pair, ""
+
+    return write_rows(rows(), out)
+
+
+def write_rows(rows: Iterable[tuple[Pair, str]], out: Path) -> int:
+    """Write (pair, cloze_target) rows as a new source CSV. Never overwrites."""
     if out.exists():
         raise TatoebaError(f"{out} already exists; refusing to overwrite a source file")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -62,11 +75,9 @@ def write_source_csv(pairs: Iterator[Pair], out: Path, limit: int | None = None)
     with out.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(OUTPUT_COLUMNS)
-        for pair in pairs:
-            if limit is not None and count >= limit:
-                break
+        for pair, cloze in rows:
             writer.writerow(
-                ("", pair.target_text, pair.translation_text, "", "", pair.source, LICENSE)
+                ("", pair.target_text, pair.translation_text, cloze, "", pair.source, LICENSE)
             )
             count += 1
     return count
