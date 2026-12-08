@@ -59,6 +59,7 @@ export function emptyTrackState(item_id: string, track: Track, settings: Setting
     learning_steps: 0,
     reps: 0,
     lapses: 0,
+    first_review: null,
     last_review: null,
     last_exercise_type: null,
     last_rating: null,
@@ -114,6 +115,7 @@ export function applyReview(state: TrackState, log: ReviewLog, settings: Setting
     learning_steps: card.learning_steps,
     reps: card.reps,
     lapses: card.lapses,
+    first_review: state.first_review ?? at.toISOString(),
     last_review: at.toISOString(),
     last_exercise_type: log.exercise_type,
     last_rating: log.rating,
@@ -178,6 +180,29 @@ export function replayItem(
     receptive,
     productive: unlocked ? replayTrack(item_id, 'productive', productiveLogs, settings) : null,
   };
+}
+
+/**
+ * Apply one review to an item's state, including the productive unlock, without replaying.
+ * Always equal to `replayItem` over the same logs (tested), so the client can update its
+ * in-memory state after each answer and still rebuild from `review_log` at any time.
+ */
+export function applyItemReview(
+  state: ItemState | undefined,
+  log: ReviewLog,
+  settings: Settings,
+): ItemState {
+  const item: ItemState = state ?? {
+    item_id: log.item_id,
+    receptive: emptyTrackState(log.item_id, 'receptive', settings),
+    productive: null,
+  };
+  const track = item[log.track] ?? emptyTrackState(log.item_id, log.track, settings);
+  const next: ItemState = { ...item, [log.track]: applyReview(track, log, settings) };
+  if (next.productive === null && next.receptive.stability >= settings.PRODUCTIVE_UNLOCK_DAYS) {
+    next.productive = emptyTrackState(log.item_id, 'productive', settings);
+  }
+  return next;
 }
 
 /** Probability of recall now (0 to 1). New tracks have nothing to recall: 0. */

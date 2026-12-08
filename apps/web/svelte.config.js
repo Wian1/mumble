@@ -13,6 +13,9 @@ const config = {
     // Absolute asset URLs, so the shared shell boots from any deep link.
     paths: { relative: false },
     serviceWorker: { register: false },
+    // Use core's TypeScript source directly (dev, build, svelte-check). The web app never
+    // depends on packages/core/dist being built first.
+    alias: { '@mumble/core': '../../packages/core/src/index.ts' },
   },
 };
 

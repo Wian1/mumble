@@ -57,6 +57,8 @@ export interface TrackState {
   learning_steps: number;
   reps: number;
   lapses: number;
+  /** ISO 8601 UTC of the first review; used to count new items introduced today. */
+  first_review: string | null;
   last_review: string | null;
   last_exercise_type: ExerciseType | null;
   last_rating: Rating | null;
@@ -69,4 +71,42 @@ export interface ItemState {
   item_id: string;
   receptive: TrackState;
   productive: TrackState | null;
+}
+
+/** Section 7 / 4.2: one row of `activity_log` (time per strand). */
+export type Strand = 'input' | 'output' | 'language_focused' | 'fluency';
+
+export interface ActivityLog {
+  /** UUIDv7. */
+  activity_id: string;
+  user_id: string;
+  strand: Strand;
+  /** e.g. `srs_session`, `shadowing`, `podcast`, `reading`, `conversation`. */
+  kind: string;
+  minutes: number;
+  source: 'in_app' | 'manual';
+  /** ISO 8601 UTC. */
+  logged_at: string;
+}
+
+/** Content item (Section 4.1), as staged by the pipeline in `items.jsonl`. */
+export interface Item {
+  item_id: string;
+  deck_id: string;
+  sentence: string;
+  translation: string;
+  cloze_target: string;
+  cloze_start: number;
+  cloze_end: number;
+  lemma: string | null;
+  pos: string | null;
+  freq_rank: number | null;
+  band: number | null;
+  tags: string[];
+  distractors: string[];
+  audio_ref: string | null;
+  audio_word_ref: string | null;
+  source: string;
+  license: string;
+  status: 'active' | 'retired';
 }

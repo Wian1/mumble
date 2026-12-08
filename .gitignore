@@ -25,3 +25,6 @@ server/pocketbase/pb_public/
 server/pocketbase/pocketbase
 server/pocketbase/pocketbase.exe
 server/pocketbase/*.zip
+
+# Generated from content/*/build by apps/web/scripts/build-deck.mjs
+apps/web/static/decks/

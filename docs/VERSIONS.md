@@ -17,17 +17,19 @@ in the stack rules it out. Where the newest major was excluded, the reason is li
 
 ## Client (`apps/web`)
 
-| Package                        | Pin       | Reason                                                                                                                                                                      |
-| ------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@sveltejs/kit`                | 2.70.3    | **Not 3.x.** `@vite-pwa/sveltekit` 1.1.0 (latest) declares peer `@sveltejs/kit ^1.3.1 \|\| ^2.0.1`. Kit 3.0.0 is one month old. Revisit when the PWA plugin supports Kit 3. |
-| `svelte`                       | 5.57.3    | Latest. Satisfies Kit 2 peer `^5`.                                                                                                                                          |
-| `vite`                         | 8.3.5     | Latest. Kit 2.70 accepts `^8.0.0`.                                                                                                                                          |
-| `@sveltejs/vite-plugin-svelte` | 7.3.1     | Latest. Required for Vite 8, accepted by Kit 2.70.                                                                                                                          |
-| `@sveltejs/adapter-static`     | 3.0.10    | Latest 3.x. 4.x requires Kit 3.                                                                                                                                             |
-| `@vite-pwa/sveltekit`          | 1.1.0     | Latest. Pulls `vite-plugin-pwa ^1.2.0`.                                                                                                                                     |
-| `vite-plugin-pwa`              | 1.3.0     | Pinned explicitly: 1.3.0 is the first 1.x that accepts Vite 8 as a peer (1.2.0 stops at Vite 7). 2.0.0 is outside the range `@vite-pwa/sveltekit` accepts.                  |
-| `svelte-check`                 | 4.7.7     | Latest. Peer `typescript ^5 \|\| ^6`.                                                                                                                                       |
-| `dexie`                        | (Phase 3) | 4.4.7 is current; install when IndexedDB storage lands.                                                                                                                     |
+| Package                        | Pin    | Reason                                                                                                                                                                      |
+| ------------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@sveltejs/kit`                | 2.70.3 | **Not 3.x.** `@vite-pwa/sveltekit` 1.1.0 (latest) declares peer `@sveltejs/kit ^1.3.1 \|\| ^2.0.1`. Kit 3.0.0 is one month old. Revisit when the PWA plugin supports Kit 3. |
+| `svelte`                       | 5.57.3 | Latest. Satisfies Kit 2 peer `^5`.                                                                                                                                          |
+| `vite`                         | 8.3.5  | Latest. Kit 2.70 accepts `^8.0.0`.                                                                                                                                          |
+| `@sveltejs/vite-plugin-svelte` | 7.3.1  | Latest. Required for Vite 8, accepted by Kit 2.70.                                                                                                                          |
+| `@sveltejs/adapter-static`     | 3.0.10 | Latest 3.x. 4.x requires Kit 3.                                                                                                                                             |
+| `@vite-pwa/sveltekit`          | 1.1.0  | Latest. Pulls `vite-plugin-pwa ^1.2.0`.                                                                                                                                     |
+| `vite-plugin-pwa`              | 1.3.0  | Pinned explicitly: 1.3.0 is the first 1.x that accepts Vite 8 as a peer (1.2.0 stops at Vite 7). 2.0.0 is outside the range `@vite-pwa/sveltekit` accepts.                  |
+| `svelte-check`                 | 4.7.7  | Latest. Peer `typescript ^5 \|\| ^6`.                                                                                                                                       |
+| `dexie`                        | 4.4.7  | Latest. IndexedDB wrapper for local storage (ADR 0007). Installed 2026-12-08.                                                                                               |
+| `vitest`                       | 5.0.5  | Same pin as core. Runs the storage tests in Node.                                                                                                                           |
+| `fake-indexeddb`               | 6.2.8  | Dev only: IndexedDB for those tests. **Not 6.2.9**, which was four days old on 2026-12-08.                                                                                  |
 
 ## Core (`packages/core`)
 

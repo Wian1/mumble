@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolveSettings } from '../config.js';
 import type { ExerciseType, Rating, ReviewLog, Track } from '../types.js';
 import {
+  applyItemReview,
   applyReview,
   emptyTrackState,
   orderLogs,
@@ -241,5 +242,24 @@ describe('rung in replayed state', () => {
       S,
     );
     expect([s.last_exercise_type, s.last_rating]).toEqual(['listen_mc', 2]);
+  });
+});
+
+describe('applyItemReview', () => {
+  it('folding reviews one by one equals replayItem, including the productive unlock', () => {
+    const logs = [
+      log(0, 3),
+      log(0.007, 3),
+      log(2, 3),
+      log(2.01, 3, { track: 'productive' }),
+      log(3, 1),
+      log(3.01, 1, { track: 'productive' }),
+      log(4, 4),
+    ];
+    let state: ReturnType<typeof replayItem> | undefined;
+    for (const l of logs) {
+      state = applyItemReview(state, l, S);
+      expect(state).toEqual(replayItem('fr_aaaaaaaaaaaa', logs.slice(0, logs.indexOf(l) + 1), S));
+    }
   });
 });

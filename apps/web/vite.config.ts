@@ -27,7 +27,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,woff,woff2}', 'prerendered/**/*.html'],
+        // json: the decks in static/decks/ must be precached for offline use.
+        globPatterns: [
+          'client/**/*.{js,css,ico,png,svg,webp,woff,woff2,json}',
+          'prerendered/**/*.html',
+        ],
+        // The French deck is about 0.6 MB; the default 2 MiB limit leaves room for growth.
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/',
         navigateFallbackDenylist: [/^\/api\//, /^\/_\//],
       },

@@ -27,6 +27,12 @@ export const DEFAULTS = {
   NEW_PER_DAY: 10,
   /** Section 7: maximum reviews in one session. */
   MAX_REVIEWS_PER_SESSION: 100,
+  /** ADR 0007: a card due again within this many minutes comes back in the same session. */
+  LEARN_AHEAD_MINUTES: 20,
+  /** ADR 0007: a requeued card returns at least this many cards later. */
+  REQUEUE_GAP: 3,
+  /** ADR 0007: per-card time counted towards session minutes is capped (idle protection). */
+  ACTIVE_CARD_CAP_MS: 60000,
   /** Section 7: optional shadowing block length (minutes). */
   SHADOWING_MINUTES: 5,
   /** Section 8.1: lemmas per frequency band. */
