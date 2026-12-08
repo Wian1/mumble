@@ -7,10 +7,22 @@ export const DEFAULTS = {
   PRODUCTIVE_UNLOCK_DAYS: 3,
   /** Section 5: FSRS desired retention. */
   DESIRED_RETENTION: 0.9,
+  /** Section 6.1: receptive stability (days) from which R2 replaces R1. */
+  RECEPTIVE_R2_STABILITY: 2,
+  /** Section 6.1: productive stability (days) from which P2 replaces P1. */
+  PRODUCTIVE_P2_STABILITY: 2,
+  /** Section 6.1: productive stability (days) from which P3/P4 replace P2. */
+  PRODUCTIVE_P3_STABILITY: 7,
+  /** Section 6.1: productive stability (days) from which P5/P4 replace P3/P4. */
+  PRODUCTIVE_P5_STABILITY: 21,
   /** Section 6.2: correct-but-slow threshold for MC / word bank (ms). */
   SLOW_MS: 8000,
   /** Section 6.2: exact-and-fast threshold for typed answers (ms). */
   FAST_MS: 3000,
+  /** Section 6.3 / ADR 0006: words shorter than this get no typo tolerance. */
+  TYPO_MIN_WORD_LENGTH: 6,
+  /** Section 6.3 / ADR 0006: edits (incl. one swap of neighbours) tolerated per long word. */
+  TYPO_MAX_EDITS: 1,
   /** Section 7: new items introduced per day. */
   NEW_PER_DAY: 10,
   /** Section 7: maximum reviews in one session. */
@@ -34,6 +46,15 @@ export function resolveSettings(overrides: Partial<Settings> = {}): Settings {
   }
   if (merged.BAND_UNLOCK_SHARE <= 0 || merged.BAND_UNLOCK_SHARE > 1) {
     throw new RangeError('BAND_UNLOCK_SHARE must be in (0, 1]');
+  }
+  if (!(
+    merged.PRODUCTIVE_P2_STABILITY <= merged.PRODUCTIVE_P3_STABILITY &&
+    merged.PRODUCTIVE_P3_STABILITY <= merged.PRODUCTIVE_P5_STABILITY
+  )) {
+    throw new RangeError('productive rung thresholds must be in ascending order');
+  }
+  if (merged.TYPO_MAX_EDITS < 0 || !Number.isInteger(merged.TYPO_MAX_EDITS)) {
+    throw new RangeError('TYPO_MAX_EDITS must be a non-negative integer');
   }
   return merged;
 }

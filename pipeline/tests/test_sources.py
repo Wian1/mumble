@@ -53,7 +53,7 @@ def test_write_back_adds_item_id_column_first_and_keeps_cells_verbatim(tmp_path:
     p = tmp_path / "a.csv"
     p.write_text(
         f'{HEADER},notes\n"Le chat, dit-il.",The cat.,chat,a;b,manual,CC0,keep me\n'
-        "L’homme  dort.,x,homme,,manual,CC0,\n",
+        "L\u2019homme  dort.,x,homme,,manual,CC0,\n",
         encoding="utf-8",
     )
     src = read_source(p)
@@ -61,7 +61,7 @@ def test_write_back_adds_item_id_column_first_and_keeps_cells_verbatim(tmp_path:
     assert p.read_text(encoding="utf-8") == (
         f"item_id,{HEADER},notes\n"
         'fr_aaa,"Le chat, dit-il.",The cat.,chat,a;b,manual,CC0,keep me\n'
-        "fr_bbb,L’homme  dort.,x,homme,,manual,CC0,\n"
+        "fr_bbb,L\u2019homme  dort.,x,homme,,manual,CC0,\n"
     )
 
 

@@ -31,11 +31,28 @@ in the stack rules it out. Where the newest major was excluded, the reason is li
 
 ## Core (`packages/core`)
 
-| Package      | Pin             | Reason                                                                                                                                                                                                   |
-| ------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `typescript` | 6.0.3           | **Not 7.x.** svelte-check (`^5 \|\| ^6`), typescript-eslint (`<6.1.0`) and Kit 3 (`^6`) all exclude 7. Used repo-wide so editors agree.                                                                  |
-| `vitest`     | 5.0.5           | Latest. Engines `^22.12 \|\| ^24`. Peer `vite ^6 \|\| ^7 \|\| ^8`.                                                                                                                                       |
-| `ts-fsrs`    | 5.4.2 (Phase 2) | **Not 6.0.0.** 6.0.0 declares `engines.node >=24` and was published 2026-10-28 (3 days before this pin). 5.4.2 supports Node `>=20`. Record its default FSRS parameters when it is installed in Phase 2. |
+| Package      | Pin   | Reason                                                                                                                                                                                                |
+| ------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `typescript` | 6.0.3 | **Not 7.x.** svelte-check (`^5 \|\| ^6`), typescript-eslint (`<6.1.0`) and Kit 3 (`^6`) all exclude 7. Used repo-wide so editors agree.                                                               |
+| `vitest`     | 5.0.5 | Latest. Engines `^22.12 \|\| ^24`. Peer `vite ^6 \|\| ^7 \|\| ^8`.                                                                                                                                    |
+| `ts-fsrs`    | 5.4.2 | **Not 6.0.0.** 6.0.0 declares `engines.node >=24` and was published 2026-10-28. 5.4.2 supports Node `>=20`. Installed 2026-12-08 as a runtime dependency of core. Default parameters used: see below. |
+
+### FSRS parameters in use (ts-fsrs 5.4.2 defaults)
+
+Everything is the library default except `request_retention`, which comes from the user's
+`DESIRED_RETENTION` setting (default 0.9). Recorded so a library upgrade that changes defaults is
+noticed: it would change every learner's schedule.
+
+| Parameter           | Value                                                                                                                                                                   |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| algorithm           | FSRS-6 (21 weights)                                                                                                                                                     |
+| `w`                 | `[0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542]` |
+| `request_retention` | 0.9 (from settings)                                                                                                                                                     |
+| `maximum_interval`  | 36500 days                                                                                                                                                              |
+| `enable_fuzz`       | false (also set explicitly: replay must be exactly reproducible)                                                                                                        |
+| `enable_short_term` | true                                                                                                                                                                    |
+| `learning_steps`    | `1m`, `10m`                                                                                                                                                             |
+| `relearning_steps`  | `10m`                                                                                                                                                                   |
 
 ## Tooling (repo root)
 

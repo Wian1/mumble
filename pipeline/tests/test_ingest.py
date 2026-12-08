@@ -100,7 +100,7 @@ class TestSample200:
                 k: v for k, v in a.items() if k != "item_id"
             }
         # The typographic apostrophe stays in the source; only the staged copy is normalised.
-        assert any("’" in r["sentence"] for r in after)
+        assert any("\u2019" in r["sentence"] for r in after)
 
     def test_reimport_after_editing_a_sentence_preserves_item_id(self, sample: Path, content: Path):
         ingest.run("fr", content, use_detector=False)
@@ -137,7 +137,7 @@ class TestSample200:
     def test_normalisation_reaches_the_staged_item(self, sample: Path, content: Path):
         ingest.run("fr", content, use_detector=False)
         smart = next(i for i in staged(content).values() if i["cloze_target"] == "j'ignore")
-        assert "’" not in smart["sentence"]
+        assert "\u2019" not in smart["sentence"]
         assert smart["sentence"][smart["cloze_start"] : smart["cloze_end"]] == "j'ignore"
 
 

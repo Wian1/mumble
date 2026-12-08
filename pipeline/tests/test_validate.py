@@ -33,7 +33,7 @@ def errors(c) -> list[tuple[str, str]]:
 
 
 def test_good_row_builds_a_normalised_item(deck):
-    [c] = check(deck, row(sentence="Le  chat dort ici."))
+    [c] = check(deck, row(sentence="Le  chat\u202fdort ici."))
     assert c.accepted and c.issues == []
     item = c.item
     assert item.sentence == "Le chat dort ici."
@@ -62,7 +62,7 @@ def test_extra_cells_are_rejected(deck):
 
 class TestCloze:
     def test_cloze_in_sentence_after_normalisation(self, deck):
-        [c] = check(deck, row(sentence="J’aime l’homme ici.", cloze_target="l'homme"))
+        [c] = check(deck, row(sentence="J\u2019aime l\u2019homme ici.", cloze_target="l'homme"))
         assert c.accepted
         assert c.item.sentence[c.item.cloze_start : c.item.cloze_end] == "l'homme"
 
@@ -136,7 +136,7 @@ class TestLength:
 
 
 def test_astral_characters_are_rejected(deck):
-    [c] = check(deck, row(sentence="Le chat dort ici 😺."))
+    [c] = check(deck, row(sentence="Le chat dort ici \U0001f63a."))
     assert ("sentence", "contains characters outside the BMP (e.g. emoji)") in errors(c)
 
 
@@ -164,7 +164,7 @@ class TestDuplicateContent:
         first, second = check(
             deck,
             row(2, sentence="L'homme dort ici.", cloze_target="homme"),
-            row(3, sentence="l’homme  dort ici.", cloze_target="homme"),
+            row(3, sentence="l\u2019homme  dort ici.", cloze_target="homme"),
         )
         assert first.accepted and not second.accepted
 

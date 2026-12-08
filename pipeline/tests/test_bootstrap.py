@@ -35,7 +35,7 @@ class TestCountForms:
         assert "homme" in ranks
 
     def test_normalises_curly_apostrophes_before_counting(self):
-        assert "qu" not in count_forms(["qu’il dort", "qu’elle dort"])
+        assert "qu" not in count_forms(["qu\u2019il dort", "qu\u2019elle dort"])
 
 
 class TestSelect:

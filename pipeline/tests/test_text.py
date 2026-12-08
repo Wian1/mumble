@@ -18,23 +18,23 @@ class TestNormaliseText:
         assert normalise_text(decomposed) == "café"
         assert len(normalise_text(decomposed)) == 4
 
-    @pytest.mark.parametrize("apostrophe", ["’", "‘", "ʼ", "‛"])
+    @pytest.mark.parametrize("apostrophe", ["\u2019", "\u2018", "\u02bc", "\u201b"])
     def test_typographic_apostrophes_become_ascii(self, apostrophe):
         assert normalise_text(f"l{apostrophe}homme") == "l'homme"
 
     def test_curly_double_quotes_become_ascii_but_guillemets_stay(self):
-        assert normalise_text("“Oui”") == '"Oui"'
+        assert normalise_text("\u201cOui\u201d") == '"Oui"'
         assert normalise_text("« Oui »") == "« Oui »"
 
-    @pytest.mark.parametrize("space", [" ", " ", " ", "\t", "  ", " \n "])
+    @pytest.mark.parametrize("space", ["\u00a0", "\u202f", "\u2009", "\t", "  ", " \n "])
     def test_french_typographic_spaces_collapse_to_one_space(self, space):
         assert normalise_text(f"Où es-tu{space}?") == "Où es-tu ?"
 
     def test_trims_and_strips_zero_width_characters(self):
-        assert normalise_text("﻿  Bon​jour  ") == "Bonjour"
+        assert normalise_text("\ufeff  Bon\u200bjour  ") == "Bonjour"
 
     def test_is_idempotent(self):
-        once = normalise_text(" l’été ! ")
+        once = normalise_text(" l\u2019éte\u0301\u202f! ")
         assert normalise_text(once) == once
 
 
@@ -84,9 +84,9 @@ class TestFindCloze:
 
 
 def test_content_key_ignores_case_and_quote_style():
-    assert content_key("L’homme  dort.") == content_key("l'homme dort.")
+    assert content_key("L\u2019homme  dort.") == content_key("l'homme dort.")
 
 
 def test_has_astral():
-    assert has_astral("Salut 😀")
+    assert has_astral("Salut \U0001f600")
     assert not has_astral("Ça va ? « Très bien » — œuf, ÿ")

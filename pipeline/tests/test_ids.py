@@ -9,7 +9,7 @@ def test_hash_is_deterministic_and_language_scoped():
 
 
 def test_hash_ignores_case_whitespace_and_quote_style():
-    assert content_hash("fr", "L’homme  dort.", "homme") == content_hash(
+    assert content_hash("fr", "L\u2019homme  dort.", "homme") == content_hash(
         "fr", "l'homme dort.", "Homme"
     )
 

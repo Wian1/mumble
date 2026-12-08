@@ -6,23 +6,23 @@ import re
 import unicodedata
 
 # Typographic quotes -> ASCII. Learners type ASCII apostrophes on most keyboards, and French
-# sources mix U+2019 and U+0027 freely (l’homme / l'homme). Guillemets « » are kept: they are
+# sources mix U+2019 and U+0027 freely (l\u2019homme / l'homme). Guillemets « » are kept: they are
 # real French punctuation, not a smart-quote variant.
 _QUOTES = str.maketrans(
     {
-        "‘": "'",  # left single quotation mark
-        "’": "'",  # right single quotation mark (the common French apostrophe)
-        "‛": "'",  # single high-reversed-9 quotation mark
-        "ʼ": "'",  # modifier letter apostrophe
-        "“": '"',  # left double quotation mark
-        "”": '"',  # right double quotation mark
-        "„": '"',  # double low-9 quotation mark
-        "‟": '"',  # double high-reversed-9 quotation mark
+        "\u2018": "'",  # left single quotation mark
+        "\u2019": "'",  # right single quotation mark (the common French apostrophe)
+        "\u201b": "'",  # single high-reversed-9 quotation mark
+        "\u02bc": "'",  # modifier letter apostrophe
+        "\u201c": '"',  # left double quotation mark
+        "\u201d": '"',  # right double quotation mark
+        "\u201e": '"',  # double low-9 quotation mark
+        "\u201f": '"',  # double high-reversed-9 quotation mark
     }
 )
 
 # Zero-width characters that sneak in from copy-paste and break matching without being visible.
-_ZERO_WIDTH = re.compile("[​‌‍⁠﻿]")
+_ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\u2060\ufeff]")
 
 # For str patterns Python's \s covers Unicode whitespace, including NBSP (U+00A0) and the narrow
 # NBSP (U+202F) French typography puts before ? ! : ;
